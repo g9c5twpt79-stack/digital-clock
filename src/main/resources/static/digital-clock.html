@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock & Pomodoro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="clock">
+    <!-- NAVIGAZIONE SEZIONI -->
+    <nav class="tabs" role="tablist" aria-label="Sezioni applicazione">
+        <button id="tab-control-panel" class="tab-btn active" type="button" role="tab" aria-selected="true">
+            Control Panel
+        </button>
+        <button id="tab-pomodoro" class="tab-btn" type="button" role="tab" aria-selected="false">
+            Pomodoro
+        </button>
+    </nav>
+
+    <!-- SEZIONE 1: CONTROL PANEL (esistente) -->
+    <section id="view-control-panel" class="tab-view active">
+        <span class="label">ORA ATTUALE</span>
+        <h1 id="current-time">--:--:--</h1>
+
+        <div class="panels">
+            <!-- STOPWATCH -->
+            <div class="panel">
+                <span class="label">CRONOMETRO</span>
+                <div id="stopwatch-display" class="digital-sub">00:00:00</div>
+                <div class="btn-group">
+                    <button id="btn-start-stopwatch" type="button">Avvia</button>
+                    <button id="btn-stop-stopwatch" type="button">Ferma</button>
+                </div>
+                <p id="stopwatch-status" class="status-msg"></p>
+            </div>
+
+            <!-- TIMER -->
+            <div class="panel">
+                <span class="label">TIMER</span>
+                <div id="timer-display" class="digital-sub">00:01:00</div>
+                <div class="btn-group">
+                    <input id="timer-seconds" type="number" min="1" value="60" aria-label="Secondi timer">
+                    <button id="btn-start-timer" type="button">Avvia Timer</button>
+                </div>
+                <p id="timer-status" class="status-msg"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE 2: POMODORO -->
+    <section id="view-pomodoro" class="tab-view">
+        <span id="pomo-phase-label" class="label phase-label">FOCUS</span>
+        <div id="pomo-display" class="pomo-timer phase-focus">25:00</div>
+
+        <div class="cycle-wrapper">
+            <div id="pomo-cycles" class="cycle-dots" aria-label="Cicli completati"></div>
+            <span id="pomo-cycle-text" class="cycle-text">Ciclo 0 / 4</span>
+        </div>
+
+        <div class="btn-group pomo-controls">
+            <button id="btn-pomo-toggle" class="btn-primary" type="button">Avvia</button>
+            <button id="btn-pomo-reset" type="button">Reset</button>
+            <button id="btn-pomo-skip" type="button">Salta</button>
+            <button id="btn-pomo-reset-all" class="btn-muted" type="button" title="Azzera cicli e torna a Focus">
+                Azzera Cicli
+            </button>
+        </div>
+
+        <div class="pomo-settings">
+            <div class="setting-item">
+                <span class="label">FOCUS</span>
+                <div class="stepper">
+                    <button type="button" class="btn-step" data-phase="FOCUS" data-delta="-5">-5m</button>
+                    <span id="setting-focus" class="step-val">25 min</span>
+                    <button type="button" class="btn-step" data-phase="FOCUS" data-delta="5">+5m</button>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <span class="label">PAUSA BREVE</span>
+                <div class="stepper">
+                    <button type="button" class="btn-step" data-phase="SHORT_BREAK" data-delta="-5">-5m</button>
+                    <span id="setting-short" class="step-val">5 min</span>
+                    <button type="button" class="btn-step" data-phase="SHORT_BREAK" data-delta="5">+5m</button>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <span class="label">PAUSA LUNGA</span>
+                <div class="stepper">
+                    <button type="button" class="btn-step" data-phase="LONG_BREAK" data-delta="-5">-5m</button>
+                    <span id="setting-long" class="step-val">15 min</span>
+                    <button type="button" class="btn-step" data-phase="LONG_BREAK" data-delta="5">+5m</button>
+                </div>
+            </div>
+        </div>
+
+
+        <p id="pomo-status" class="status-msg"></p>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
